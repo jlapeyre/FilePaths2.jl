@@ -22,8 +22,11 @@ function Base.write(path::Path, content, args...)
     Base.write(String(path), content, args...)
 end
 
-function Base.copyuntil(out::IO, path::Path, delim; kw...)
-    Base.copyuntil(out, String(path), delim; kw...)
+# `Base.copyuntil` was added in Julia 1.11
+@static if isdefined(Base, :copyuntil)
+    function Base.copyuntil(out::IO, path::Path, delim; kw...)
+        Base.copyuntil(out, String(path), delim; kw...)
+    end
 end
 
 function Base.readline(path::Path; keep::Bool=false)
